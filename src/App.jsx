@@ -1,5 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { Trophy, Users, RotateCcw, ArrowLeft, CheckCircle, XCircle, ShieldAlert, Cpu, HardDrive, MousePointer2, Calculator } from 'lucide-react';
+import { Trophy, Users, RotateCcw, ArrowLeft, CheckCircle, XCircle, ShieldAlert, Cpu, HardDrive, MousePointer2, Calculator, Mail, Phone } from 'lucide-react';
+
+const GithubIcon = ({ size }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.03c3.15-.38 6.5-1.4 6.5-7.17A5.3 5.3 0 0 0 19 4.3a5.2 5.2 0 0 0-.1-3.2s-1.1-.3-3.4 1.2a11.9 11.9 0 0 0-6 0C7.1 1.05 6 1.35 6 1.35a5.2 5.2 0 0 0-.1 3.2A5.3 5.3 0 0 0 4 7.85c0 5.75 3.35 6.78 6.5 7.17A4.7 4.7 0 0 0 9 18v4"></path></svg>
+);
+
+const LinkedinIcon = ({ size }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+);
+
+const FacebookIcon = ({ size }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+);
 
 const CATEGORIES = [
   {
@@ -285,9 +297,31 @@ class ErrorBoundary extends React.Component {
   }
 }
 
+const Footer = () => (
+  <div className="fixed bottom-0 left-0 w-full flex justify-center z-50 pointer-events-none pb-4 px-4">
+    <div className="pointer-events-auto bg-slate-900/40 backdrop-blur-md hover:bg-slate-900/90 border border-slate-700/50 hover:border-indigo-500/50 transition-all duration-500 rounded-full px-6 py-2.5 flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-xs text-slate-400 hover:text-slate-200 shadow-2xl hover:shadow-[0_0_20px_rgba(99,102,241,0.2)] group transform translate-y-1 hover:translate-y-0 opacity-70 hover:opacity-100">
+      <span className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-slate-400 to-slate-500 group-hover:from-indigo-400 group-hover:to-green-400 transition-all duration-500 whitespace-nowrap">
+        Erubanel Gallo Casiano <span className="text-slate-500 group-hover:text-slate-400 font-semibold transition-colors duration-500">• Desarrollador</span>
+      </span>
+      <div className="flex items-center gap-5">
+        <a href="mailto:gace860403@gmail.com" className="flex items-center gap-1.5 hover:text-indigo-400 transition-colors"><Mail size={13} /> <span className="font-medium tracking-wide">gace860403@gmail.com</span></a>
+        <a href="tel:745-135-76-17" className="flex items-center gap-1.5 hover:text-green-400 transition-colors"><Phone size={13} /> <span className="font-medium tracking-wide">745-135-76-17</span></a>
+        <div className="flex gap-3 items-center pl-4 border-l border-slate-700 group-hover:border-slate-500 transition-colors">
+          <a href="#" className="hover:text-blue-500 hover:-translate-y-1 transform transition-all duration-300 drop-shadow-md"><FacebookIcon size={15} /></a>
+          <a href="#" className="hover:text-blue-400 hover:-translate-y-1 transform transition-all duration-300 drop-shadow-md delay-75"><LinkedinIcon size={15} /></a>
+          <a href="#" className="hover:text-white hover:-translate-y-1 transform transition-all duration-300 drop-shadow-md delay-150"><GithubIcon size={15} /></a>
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
 const AppWrapper = () => (
   <ErrorBoundary>
-    <App />
+    <>
+      <App />
+      <Footer />
+    </>
   </ErrorBoundary>
 );
 
