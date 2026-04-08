@@ -138,11 +138,11 @@ const App = () => {
   if (gameState === 'start') {
     return (
       <div className="min-h-screen bg-slate-900 text-white flex flex-col items-center justify-center p-4 font-sans">
-        <div className="bg-slate-800/90 backdrop-blur-xl p-12 rounded-[3rem] shadow-[0_0_50px_rgba(0,0,0,0.5)] border-t-[8px] border-b-[12px] border-indigo-500 text-center max-w-xl w-full">
-          <img src="/logomater.png" alt="Logo Master" className="h-32 mx-auto mb-8 drop-shadow-[0_0_20px_rgba(255,255,255,0.3)] animate-bounce" />
-          <h1 className="text-6xl font-black mb-4 tracking-tighter italic text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-green-400 drop-shadow-md">SUPER TRIVIA</h1>
-          <p className="text-slate-300 mb-10 text-xl font-medium">30 Preguntas • 2 Equipos • Modo Robo</p>
-          <button onClick={startGame} className="w-full bg-indigo-600 hover:bg-indigo-500 py-6 rounded-3xl font-black text-3xl transition-all transform hover:scale-105 active:scale-95 shadow-xl">JUGAR AHORA</button>
+        <div className="bg-slate-800/90 backdrop-blur-xl p-8 md:p-12 rounded-[2rem] md:rounded-[3rem] shadow-[0_0_50px_rgba(0,0,0,0.5)] border-t-[6px] md:border-t-[8px] border-b-[8px] md:border-b-[12px] border-indigo-500 text-center max-w-xl w-full">
+          <img src="/logomater.png" alt="Logo Master" className="h-24 md:h-32 mx-auto mb-6 md:mb-8 drop-shadow-[0_0_20px_rgba(255,255,255,0.3)] animate-bounce" />
+          <h1 className="text-4xl md:text-6xl font-black mb-4 tracking-tighter italic text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-green-400 drop-shadow-md">SUPER TRIVIA</h1>
+          <p className="text-slate-300 mb-8 md:mb-10 text-lg md:text-xl font-medium">30 Preguntas • 2 Equipos • Modo Robo</p>
+          <button onClick={startGame} className="w-full bg-indigo-600 hover:bg-indigo-500 py-4 md:py-6 rounded-2xl md:rounded-3xl font-black text-2xl md:text-3xl transition-all transform hover:scale-105 active:scale-95 shadow-xl">JUGAR AHORA</button>
         </div>
       </div>
     );
@@ -153,34 +153,34 @@ const App = () => {
     const isGameOver = usedQuestions.length === totalQuestions;
 
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-950 text-white p-4 md:p-8">
-        <div className="flex justify-center mb-6">
-          <img src="/logomater.png" alt="Logo Master" className="h-20 drop-shadow-[0_0_15px_rgba(255,255,255,0.2)] hover:scale-105 transition-transform" />
+      <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-950 text-white p-2 sm:p-4 md:p-8 pb-20">
+        <div className="flex justify-center mb-4 md:mb-6">
+          <img src="/logomater.png" alt="Logo Master" className="h-12 md:h-20 drop-shadow-[0_0_15px_rgba(255,255,255,0.2)] hover:scale-105 transition-transform" />
         </div>
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 items-center">
-          <div className={`p-6 rounded-3xl border-b-8 transition-all ${activeTeam === 1 ? 'bg-gradient-to-tr from-blue-700 to-blue-500 border-blue-900 scale-105 shadow-[0_0_30px_rgba(59,130,246,0.4)]' : 'bg-slate-800 border-slate-900 opacity-60'}`}>
-            <p className="text-xs font-black uppercase tracking-widest opacity-70">Equipo 1</p>
-            <p className="text-4xl font-black">{teamScores[1]} pts</p>
+        <div className="max-w-7xl mx-auto grid grid-cols-3 gap-2 md:gap-6 mb-6 md:mb-8 items-center">
+          <div className={`p-3 md:p-6 rounded-xl md:rounded-3xl border-b-4 md:border-b-8 transition-all ${activeTeam === 1 ? 'bg-gradient-to-tr from-blue-700 to-blue-500 border-blue-900 scale-100 md:scale-105 shadow-[0_0_30px_rgba(59,130,246,0.4)]' : 'bg-slate-800 border-slate-900 opacity-60'}`}>
+            <p className="text-[10px] md:text-xs font-black uppercase tracking-widest opacity-70">Equipo 1</p>
+            <p className="text-xl sm:text-2xl md:text-4xl font-black">{teamScores[1]} <span className="text-xs md:text-xl">pts</span></p>
           </div>
           <div className="text-center">
-            <div className={`px-6 py-2 rounded-full text-xs font-black inline-block ${activeTeam === 1 ? 'bg-blue-500 text-white' : 'bg-red-500 text-white'}`}>TURNO EQUIPO {activeTeam}</div>
+            <div className={`px-2 py-1 md:px-6 md:py-2 rounded-full text-[10px] md:text-xs font-black inline-block ${activeTeam === 1 ? 'bg-blue-500 text-white' : 'bg-red-500 text-white'}`}>TURNO <span className="hidden sm:inline">EQUIPO</span> {activeTeam}</div>
           </div>
-          <div className={`p-6 rounded-3xl border-b-8 transition-all text-right ${activeTeam === 2 ? 'bg-gradient-to-tr from-red-700 to-red-500 border-red-900 scale-105 shadow-[0_0_30px_rgba(239,68,68,0.4)]' : 'bg-slate-800 border-slate-900 opacity-60'}`}>
-            <p className="text-xs font-black uppercase tracking-widest opacity-70">Equipo 2</p>
-            <p className="text-4xl font-black">{teamScores[2]} pts</p>
+          <div className={`p-3 md:p-6 rounded-xl md:rounded-3xl border-b-4 md:border-b-8 transition-all text-right ${activeTeam === 2 ? 'bg-gradient-to-tr from-red-700 to-red-500 border-red-900 scale-100 md:scale-105 shadow-[0_0_30px_rgba(239,68,68,0.4)]' : 'bg-slate-800 border-slate-900 opacity-60'}`}>
+            <p className="text-[10px] md:text-xs font-black uppercase tracking-widest opacity-70">Equipo 2</p>
+            <p className="text-xl sm:text-2xl md:text-4xl font-black">{teamScores[2]} <span className="text-xs md:text-xl">pts</span></p>
           </div>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-7xl mx-auto">
           {CATEGORIES.map(cat => (
             <div key={cat.id} className="flex flex-col gap-3">
-              <div className="bg-slate-800 p-4 rounded-2xl flex items-center justify-center gap-2 border-b-4 border-slate-700">
-                {cat.icon}
-                <span className="font-black text-xs uppercase tracking-tighter">{cat.title}</span>
+              <div className="bg-slate-800 p-2 md:p-4 rounded-xl md:rounded-2xl flex items-center justify-center gap-1 md:gap-2 border-b-2 md:border-b-4 border-slate-700">
+                <span className="hidden sm:inline">{cat.icon}</span>
+                <span className="font-black text-[10px] md:text-xs uppercase tracking-tighter text-center leading-tight">{cat.title}</span>
               </div>
-              <div className="grid grid-cols-1 gap-2">
+              <div className="grid grid-cols-1 gap-1.5 md:gap-2">
                 {cat.questions.map(q => (
-                  <button key={q.id} disabled={usedQuestions.includes(q.id)} onClick={() => selectQuestion(q, cat.id)} className={`h-16 rounded-xl flex items-center justify-center text-2xl font-black transition-all shadow-md ${usedQuestions.includes(q.id) ? 'bg-slate-900/50 text-slate-700 border border-slate-800/50 opacity-40 cursor-not-allowed' : 'bg-gradient-to-b from-indigo-500 to-indigo-700 hover:from-green-400 hover:to-green-600 border-b-4 border-indigo-900 hover:border-green-800 text-white hover:scale-105 hover:shadow-[0_0_20px_rgba(74,222,128,0.5)] active:border-b-0'}`}>
+                  <button key={q.id} disabled={usedQuestions.includes(q.id)} onClick={() => selectQuestion(q, cat.id)} className={`h-10 md:h-16 rounded-lg md:rounded-xl flex items-center justify-center text-sm sm:text-lg md:text-2xl font-black transition-all shadow-md ${usedQuestions.includes(q.id) ? 'bg-slate-900/50 text-slate-700 border border-slate-800/50 opacity-40 cursor-not-allowed' : 'bg-gradient-to-b from-indigo-500 to-indigo-700 hover:from-green-400 hover:to-green-600 border-b-2 md:border-b-4 border-indigo-900 hover:border-green-800 text-white hover:scale-105 hover:shadow-[0_0_20px_rgba(74,222,128,0.5)] active:border-b-0'}`}>
                     {usedQuestions.includes(q.id) ? '✓' : q.points}
                   </button>
                 ))}
@@ -211,43 +211,47 @@ const App = () => {
     const isCorrect = selectedOption === currentQuestion.answerIndex;
 
     return (
-      <div className={`min-h-screen flex items-center justify-center p-4 ${isSteal ? 'bg-orange-950' : 'bg-slate-950'}`}>
-        <div className="max-w-4xl w-full bg-slate-900/95 backdrop-blur-3xl rounded-[3rem] shadow-[0_0_60px_rgba(0,0,0,0.8)] border-2 border-slate-700 overflow-hidden relative">
-          <div className="absolute top-4 right-6 opacity-30">
-            <img src="/logomater.png" className="h-12 grayscale" alt="Logo Master" />
-          </div>
-          <div className={`p-6 flex justify-between items-center px-10 border-b border-t-4 ${isSteal ? 'bg-gradient-to-r from-orange-800 to-orange-600 border-t-orange-400' : 'bg-gradient-to-r from-indigo-800 to-indigo-600 border-t-indigo-400'}`}>
-            <span className="font-black text-xl text-white drop-shadow-md">EQUIPO {currentTurn}</span>
-            <span className="bg-black/40 px-5 py-2 rounded-2xl font-black text-green-400 border border-green-500/30 shadow-inner">${currentQuestion.points}</span>
+      <div className={`min-h-screen flex items-center justify-center p-2 sm:p-4 pb-20 ${isSteal ? 'bg-orange-950' : 'bg-slate-950'}`}>
+        <div className="max-w-4xl w-full bg-slate-900/95 backdrop-blur-3xl rounded-[2rem] md:rounded-[3rem] shadow-[0_0_60px_rgba(0,0,0,0.8)] border-2 border-slate-700 overflow-hidden relative">
+          <div className={`relative p-4 md:p-6 flex justify-between items-center px-6 md:px-10 border-b border-t-2 md:border-t-4 ${isSteal ? 'bg-gradient-to-r from-orange-800 to-orange-600 border-t-orange-400' : 'bg-gradient-to-r from-indigo-800 to-indigo-600 border-t-indigo-400'}`}>
+            <span className="font-black text-lg md:text-2xl text-white drop-shadow-md z-10 relative">EQUIPO {currentTurn}</span>
+            
+            <div className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-30 pointer-events-none z-0">
+              <img src="/logomater.png" className="h-10 md:h-16 grayscale brightness-200" alt="Logo Master" />
+            </div>
+
+            <span className="bg-black/50 px-5 md:px-8 py-2 md:py-3 rounded-xl md:rounded-2xl font-black text-green-400 border border-green-500/40 shadow-[0_0_20px_rgba(74,222,128,0.2)] text-2xl md:text-4xl lg:text-5xl z-10 relative tracking-wider">
+              ${currentQuestion.points}
+            </span>
           </div>
 
-          <div className="p-10 md:p-14 relative">
+          <div className="p-6 sm:p-8 md:p-14 relative">
             {isSteal && (
-              <div className="mb-6 flex justify-center gap-2 text-orange-400 font-black animate-pulse bg-orange-400/10 py-3 rounded-2xl border border-orange-400/20">
-                <ShieldAlert size={20} /> ¡OPORTUNIDAD DE ROBO!
+              <div className="mb-4 md:mb-6 flex justify-center items-center gap-1.5 md:gap-2 text-orange-400 font-black animate-pulse bg-orange-400/10 py-2 md:py-3 rounded-xl border border-orange-400/20 text-xs md:text-base">
+                <ShieldAlert className="w-4 h-4 md:w-5 md:h-5" /> ¡OPORTUNIDAD DE ROBO!
               </div>
             )}
-            <h2 className="text-3xl md:text-5xl font-extrabold text-center mb-12 leading-tight text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.2)] tracking-tight">{currentQuestion.question}</h2>
+            <h2 className="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-extrabold text-center mb-8 md:mb-12 leading-tight text-white drop-shadow-[0_2px_10px_rgba(255,255,255,0.2)] tracking-tight">{currentQuestion.question}</h2>
 
-            <div className="grid gap-4 mb-10">
+            <div className="grid gap-3 md:gap-4 mb-8 md:mb-10">
               {currentQuestion.options.map((opt, idx) => {
                 const failed = failedOptions.includes(idx);
                 const selected = selectedOption === idx;
                 let style = "bg-slate-800/80 border-slate-600 text-white hover:bg-slate-700 hover:border-green-400 hover:text-green-300 hover:scale-[1.02] hover:shadow-[0_0_20px_rgba(74,222,128,0.2)]";
                 if (failed) style = "bg-red-950/20 border-red-900/40 text-red-700 opacity-40 cursor-not-allowed line-through";
-                else if (selected) style = isConfirmed ? (isCorrect ? "bg-gradient-to-r from-green-600 to-green-500 text-white border-green-400 font-extrabold shadow-[0_0_30px_rgba(74,222,128,0.5)] scale-[1.03]" : "bg-gradient-to-r from-red-700 to-red-600 text-white border-red-400 font-extrabold scale-[1.03]") : "bg-gradient-to-r from-indigo-600 to-indigo-500 text-white border-indigo-400 scale-[1.03] shadow-[0_0_20px_rgba(99,102,241,0.5)]";
+                else if (selected) style = isConfirmed ? (isCorrect ? "bg-gradient-to-r from-green-600 to-green-500 text-white border-green-400 font-extrabold shadow-[0_0_30px_rgba(74,222,128,0.5)] scale-[1.02] md:scale-[1.03]" : "bg-gradient-to-r from-red-700 to-red-600 text-white border-red-400 font-extrabold scale-[1.02] md:scale-[1.03]") : "bg-gradient-to-r from-indigo-600 to-indigo-500 text-white border-indigo-400 scale-[1.02] md:scale-[1.03] shadow-[0_0_20px_rgba(99,102,241,0.5)]";
 
                 return (
-                  <button key={idx} disabled={isConfirmed || failed} onClick={() => handleOptionClick(idx)} className={`p-6 rounded-2xl text-left text-2xl font-bold border-l-8 border border-t-0 border-r-0 border-b-4 transition-all duration-200 ${style}`}>
+                  <button key={idx} disabled={isConfirmed || failed} onClick={() => handleOptionClick(idx)} className={`p-4 md:p-6 rounded-xl md:rounded-2xl text-left text-base sm:text-lg md:text-2xl font-bold border-l-4 md:border-l-8 border border-t-0 border-r-0 border-b-2 md:border-b-4 transition-all duration-200 ${style}`}>
                     {opt}
                   </button>
                 );
               })}
             </div>
 
-            <div className="flex flex-col items-center gap-4">
+            <div className="flex flex-col items-center gap-3 md:gap-4">
               {!isConfirmed ? (
-                <button disabled={selectedOption === null} onClick={confirmAnswer} className={`w-full max-w-sm py-5 rounded-2xl font-black text-2xl transition-all ${selectedOption === null ? 'bg-slate-800 text-slate-500 border border-slate-700 opacity-50' : 'bg-gradient-to-b from-yellow-400 to-yellow-600 text-slate-900 shadow-[0_0_30px_rgba(250,204,21,0.4)] hover:scale-105 active:scale-95 border-b-4 border-yellow-700'}`}>CONFIRMAR</button>
+                <button disabled={selectedOption === null} onClick={confirmAnswer} className={`w-full max-w-xs md:max-w-sm py-3 md:py-5 rounded-xl md:rounded-2xl font-black text-lg md:text-2xl transition-all ${selectedOption === null ? 'bg-slate-800 text-slate-500 border border-slate-700 opacity-50' : 'bg-gradient-to-b from-yellow-400 to-yellow-600 text-slate-900 shadow-[0_0_30px_rgba(250,204,21,0.4)] hover:scale-105 active:scale-95 border-b-4 border-yellow-700'}`}>CONFIRMAR</button>
               ) : (
                 <button onClick={() => handleResolution(isCorrect)} className="w-full max-w-sm bg-gradient-to-b from-white to-slate-200 text-black py-5 rounded-2xl font-black text-2xl shadow-[0_0_40px_rgba(255,255,255,0.4)] hover:scale-105 active:scale-95 border-b-4 border-slate-400 transition-transform">
                   {isCorrect ? '¡CORRECTO! +' + currentQuestion.points : (isSteal ? 'FALLIDO' : 'FALLO - MODO ROBO')}
@@ -298,18 +302,19 @@ class ErrorBoundary extends React.Component {
 }
 
 const Footer = () => (
-  <div className="fixed bottom-0 left-0 w-full flex justify-center z-50 pointer-events-none pb-4 px-4">
-    <div className="pointer-events-auto bg-slate-900/40 backdrop-blur-md hover:bg-slate-900/90 border border-slate-700/50 hover:border-indigo-500/50 transition-all duration-500 rounded-full px-6 py-2.5 flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-xs text-slate-400 hover:text-slate-200 shadow-2xl hover:shadow-[0_0_20px_rgba(99,102,241,0.2)] group transform translate-y-1 hover:translate-y-0 opacity-70 hover:opacity-100">
-      <span className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-slate-400 to-slate-500 group-hover:from-indigo-400 group-hover:to-green-400 transition-all duration-500 whitespace-nowrap">
-        Erubanel Gallo Casiano <span className="text-slate-500 group-hover:text-slate-400 font-semibold transition-colors duration-500">• Desarrollador</span>
+  <div className="fixed bottom-0 left-0 w-full flex justify-center z-50 pointer-events-none pb-2 px-2">
+    <div className="pointer-events-auto bg-slate-900/60 backdrop-blur-md border border-slate-700/50 transition-all duration-500 rounded-full px-4 md:px-6 py-2 flex flex-row flex-wrap justify-center items-center gap-x-3 md:gap-x-6 gap-y-1 md:gap-y-2 text-[10px] md:text-xs text-slate-400 shadow-xl opacity-80 md:opacity-70 hover:opacity-100 max-w-full overflow-hidden">
+      <span className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-slate-400 to-slate-500 hover:from-indigo-400 hover:to-green-400 transition-all duration-500 whitespace-nowrap hidden sm:block">
+        Erubanel Gallo <span className="hidden md:inline">Casiano </span><span className="text-slate-500 opacity-80 font-semibold">• Desarrollador</span>
       </span>
-      <div className="flex items-center gap-5">
-        <a href="mailto:gace860403@gmail.com" className="flex items-center gap-1.5 hover:text-indigo-400 transition-colors"><Mail size={13} /> <span className="font-medium tracking-wide">gace860403@gmail.com</span></a>
-        <a href="tel:745-135-76-17" className="flex items-center gap-1.5 hover:text-green-400 transition-colors"><Phone size={13} /> <span className="font-medium tracking-wide">745-135-76-17</span></a>
-        <div className="flex gap-3 items-center pl-4 border-l border-slate-700 group-hover:border-slate-500 transition-colors">
-          <a href="#" className="hover:text-blue-500 hover:-translate-y-1 transform transition-all duration-300 drop-shadow-md"><FacebookIcon size={15} /></a>
-          <a href="#" className="hover:text-blue-400 hover:-translate-y-1 transform transition-all duration-300 drop-shadow-md delay-75"><LinkedinIcon size={15} /></a>
-          <a href="#" className="hover:text-white hover:-translate-y-1 transform transition-all duration-300 drop-shadow-md delay-150"><GithubIcon size={15} /></a>
+      <span className="font-bold text-slate-300 sm:hidden">Erubanel Gallo</span>
+      <div className="flex items-center gap-3 md:gap-5">
+        <a href="mailto:gace860403@gmail.com" className="flex items-center gap-1 md:gap-1.5 hover:text-indigo-400 transition-colors"><Mail size={12} className="md:w-3.5 md:h-3.5" /> <span className="font-medium tracking-wide">gace860403@gmail.com</span></a>
+        <a href="tel:745-135-76-17" className="flex items-center gap-1 md:gap-1.5 hover:text-green-400 transition-colors"><Phone size={12} className="md:w-3.5 md:h-3.5" /> <span className="hidden md:inline font-medium tracking-wide">745-135-76-17</span></a>
+        <div className="flex gap-2.5 md:gap-3 items-center pl-2 md:pl-4 border-l border-slate-700 hover:border-slate-500 transition-colors">
+          <a href="#" className="hover:text-blue-500 md:hover:-translate-y-1 transform transition-all duration-300 drop-shadow-md"><FacebookIcon size={14} className="md:w-[15px] md:h-[15px]" /></a>
+          <a href="#" className="hover:text-blue-400 md:hover:-translate-y-1 transform transition-all duration-300 drop-shadow-md"><LinkedinIcon size={14} className="md:w-[15px] md:h-[15px]" /></a>
+          <a href="#" className="hover:text-white md:hover:-translate-y-1 transform transition-all duration-300 drop-shadow-md"><GithubIcon size={14} className="md:w-[15px] md:h-[15px]" /></a>
         </div>
       </div>
     </div>
